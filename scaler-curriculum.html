@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scaler DSML Curriculum</title>
+<style>
+  :root {
+    --scaler-blue: #1a73e8;
+    --scaler-blue-dark: #0b57d0;
+    --scaler-black: #000000;
+    --scaler-grey: #5f6368;
+    --scaler-light: #f8f9fa;
+    --scaler-border: #e8eaed;
+    --scaler-bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--scaler-bg);
+    color: var(--scaler-black);
+    line-height: 1.5;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    border-bottom: 1px solid var(--scaler-border);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 100;
+  }
+  .logo {
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-cube {
+    width: 22px; height: 22px;
+    background: var(--scaler-blue);
+    border-radius: 3px;
+    transform: rotate(0deg);
+  }
+
+  .track-buttons {
+    display: flex;
+    gap: 12px;
+  }
+  .track-btn {
+    background: #fff;
+    color: var(--scaler-black);
+    border: 1.5px solid var(--scaler-black);
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .track-btn:hover {
+    background: var(--scaler-black);
+    color: #fff;
+  }
+  .track-btn.active {
+    background: var(--scaler-blue);
+    color: #fff;
+    border-color: var(--scaler-blue);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--scaler-blue); }
+  .hero p {
+    color: var(--scaler-grey);
+    font-size: 17px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Main ---------- */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+
+  .track-section {
+    margin-bottom: 60px;
+    scroll-margin-top: 90px;
+  }
+  .track-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .track-title::before {
+    content: "";
+    width: 6px; height: 28px;
+    background: var(--scaler-blue);
+    border-radius: 3px;
+  }
+  .track-subtitle {
+    color: var(--scaler-grey);
+    font-size: 15px;
+    margin-bottom: 24px;
+    margin-left: 18px;
+  }
+
+  /* ---------- Module Card ---------- */
+  .module {
+    border: 1px solid var(--scaler-border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    background: #fff;
+  }
+  .module:hover {
+    border-color: var(--scaler-blue);
+    box-shadow: 0 4px 14px rgba(26, 115, 232, 0.08);
+  }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .module-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+  }
+  .module-number {
+    background: var(--scaler-light);
+    color: var(--scaler-blue);
+    font-weight: 700;
+    font-size: 13px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .module-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--scaler-black);
+  }
+  .module-meta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .badge.core {
+    background: #e8f0fe;
+    color: var(--scaler-blue-dark);
+  }
+  .badge.elective {
+    background: #fef7e0;
+    color: #b06000;
+  }
+
+  .arrow {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.25s ease;
+    color: var(--scaler-grey);
+  }
+  .module.open .arrow { transform: rotate(180deg); }
+
+  .module-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: var(--scaler-light);
+  }
+  .module.open .module-body { max-height: 2000px; }
+
+  .class-list {
+    list-style: none;
+    padding: 16px 22px 20px 22px;
+  }
+  .class-list li {
+    padding: 10px 0 10px 26px;
+    border-bottom: 1px dashed var(--scaler-border);
+    font-size: 14px;
+    color: #333;
+    position: relative;
+  }
+  .class-list li:last-child { border-bottom: none; }
+  .class-list li::before {
+    content: "▸";
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    color: var(--scaler-blue);
+    font-size: 12px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    header { flex-direction: column; gap: 14px; padding: 16px; }
+    .hero h1 { font-size: 30px; }
+    .module-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    SCALER <span class="logo-cube"></span>
+  </div>
+  <div class="track-buttons">
+    <button class="track-btn" onclick="scrollToTrack('analytics', this)">Data Analytics</button>
+    <button class="track-btn" onclick="scrollToTrack('science', this)">Data Science & AI</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>DSML <span>Beginner</span> Curriculum</h1>
+  <p>Explore the full module breakdown across our two career tracks. Click any module to view its class titles.</p>
+</section>
+
+<main>
+
+  <!-- ===================== DATA ANALYTICS TRACK ===================== -->
+  <section class="track-section" id="analytics">
+    <h2 class="track-title">Data Analytics Track</h2>
+    <p class="track-subtitle">10 modules · Core + Elective · End-to-end analyst & BI engineer pathway</p>
+    <div id="analytics-modules"></div>
+  </section>
+
+  <!-- ===================== DATA SCIENCE TRACK ===================== -->
+  <section class="track-section" id="science">
+    <h2 class="track-title">Data Science & AI Track</h2>
+    <p class="track-subtitle">10 modules · Core + Elective · ML, Deep Learning & Agentic AI pathway</p>
+    <div id="science-modules"></div>
+  </section>
+
+</main>
+
+<script>
+/* ============= DATA EXTRACTED FROM CSV ============= */
+const curriculum = {
+  analytics: [
+    {
+      name: "Advanced SQL & AI for Data Professionals",
+      type: "Core",
+      classes: [
+        "Data Foundations & SQL Introduction",
+        "Keys, Data Types & SQL Basics",
+        "Data Filtering with SQL",
+        "NULLs & Aggregation",
+        "GROUP BY Metrics",
+        "Applied SQL Lab 1: GroupBy Problems",
+        "CASE WHEN and Conditional Aggregation",
+        "JOINs 1: Relationships + INNER JOIN",
+        "JOINs 2: LEFT + FULL OUTER + CROSS",
+        "JOINs 3: SELF JOIN + NON-EQUI JOINS",
+        "Subqueries 1: Non-Correlated",
+        "Subqueries 2: Correlated + EXISTS",
+        "CTEs + UNION / UNION ALL",
+        "Applied SQL Lab 2: JOIN-heavy Problems",
+        "Date & Time SQL Functions",
+        "Window Functions 1: Ranking & Aggregates",
+        "Window Functions 2: Advanced Ranking & Frames",
+        "Window Functions 3: Navigation & Trend Analysis",
+        "Applied SQL Lab 3: Windows + Dates",
+        "MySQL Setup & DDL, DML Commands",
+        "Advanced Concepts 1: Views, Indexing & Partitioning",
+        "Advanced Concepts 2: Functions & Stored Procedures",
+        "Funnel Analytics in SQL",
+        "Cohorts & Retention Analysis",
+        "Applied SQL Lab 4: Final Revision"
+      ]
+    },
+    {
+      name: "Excel & Dashboarding with AI Storytelling",
+      type: "Core",
+      classes: [
+        "Excel 1: Cleanup + Structure",
+        "Excel 2: Core Formulas",
+        "Excel 3: Lookups + Reporting",
+        "Excel 4: Pivot Tables + Mini Dashboard",
+        "Live Business Case: Excel Reporting Case",
+        "Tableau 1: Viz Fundamentals + KPIs",
+        "Tableau 2: Filters + Calculations",
+        "Tableau 3: Dashboard Lab 1",
+        "Tableau 4: LOD (Practical)",
+        "Tableau 5: Table Calcs + Analytics",
+        "Tableau 6: Dashboard Creation",
+        "Live Business Case 4: Dashboard Storytelling"
+      ]
+    },
+    {
+      name: "Python Foundations + AI Coding Assistants",
+      type: "Core",
+      classes: [
+        "Python 1: Data Types + Variables + I/O",
+        "Python 2: Control Flow + Loops",
+        "Python 3: Functions + Lists + Strings",
+        "Python 4: Data Structures",
+        "Python 5",
+        "Python 6",
+        "Python Problem Solving & Debugging Masterclass",
+        "Pandas 1: Read + Filter + Select",
+        "Pandas 2: Groupby KPIs",
+        "Pandas 3: Merge + Cleaning",
+        "Pandas 4: EDA & Data Quality Checks",
+        "Pandas 5: Complete EDA"
+      ]
+    },
+    {
+      name: "Data to Decisions: Product Analytics with AI",
+      type: "Core",
+      classes: [
+        "Product Analytics 1: Metrics Foundations (DAU, MAU, Retention, Funnels)",
+        "Product Analytics 2: Event Tracking & Data Instrumentation Basics",
+        "Product Analytics 3: User Segmentation & Behavioral Analysis",
+        "Product Analytics 4: Funnel Analysis (Conversion & Drop-offs)",
+        "Product Analytics 5: Cohort Analysis & Retention Deep Dive",
+        "Product Analytics 6: Growth Metrics (Activation, Engagement, Retention)",
+        "Product Analytics 7: A/B Testing Fundamentals for Product Decisions",
+        "Product Analytics 8: Experiment Design & Common Pitfalls",
+        "Product Analytics 9: Revenue Metrics (AOV, LTV, CAC Basics)",
+        "Product Analytics 10: Feature Adoption & Product Usage Analysis",
+        "Product Analytics 11: AI for Product Analytics (Insight Generation & Hypothesis)",
+        "Applied Product Lab: End-to-End Growth Case + AI-Assisted Insights"
+      ]
+    },
+    {
+      name: "Generative AI for Data Analytics & Automation",
+      type: "Core",
+      classes: [
+        "GenAI 1: Introduction to AI, LLMs & Analyst Workflows",
+        "GenAI 2: Prompt Engineering for Data Tasks (SQL, Python, Insights)",
+        "GenAI 3: Using AI for SQL Query Generation & Debugging",
+        "GenAI 4: Using AI for Python & Pandas Automation",
+        "GenAI 5: AI for Data Cleaning & EDA",
+        "GenAI 6: AI for Dashboard Insights & Storytelling",
+        "GenAI 7: Building AI-Assisted Reports & Business Narratives",
+        "GenAI 8: Automating Repetitive Analysis using AI",
+        "GenAI 9: Evaluating AI Outputs (Hallucination, Bias, Errors)",
+        "GenAI 10: Using AI APIs (OpenAI) for Data Workflows",
+        "GenAI 11: Building Mini AI Tools for Analysts (End-to-End)",
+        "Applied GenAI Lab: Solve a Business Case using AI + Analytics"
+      ]
+    },
+    {
+      name: "Interview Readiness",
+      type: "Elective",
+      classes: [
+        "Interview Prep 1: SQL Basics & Pattern Recognition",
+        "Interview Prep 2: SQL Intermediate (JOINs, Aggregations)",
+        "Interview Prep 3: SQL Advanced (Window Functions, CTEs)",
+        "Interview Prep 4: SQL Case-Based Problem Solving",
+        "Interview Prep 5: Python Basics for Interviews",
+        "Interview Prep 6: Pandas-Based Interview Questions",
+        "Interview Prep 7: Product Case Interviews (Metrics & Business Thinking)",
+        "Interview Prep 8: Estimation & Guesstimates for Analysts",
+        "Interview Prep 9: Resume Building (Projects, Impact, Storytelling)",
+        "Interview Prep 10: LinkedIn & Portfolio Optimization"
+      ]
+    },
+    {
+      name: "Advanced Analytics with Python, Pandas & AI Workflows",
+      type: "Core",
+      classes: [
+        "Python Refresher and Data Foundations",
+        "Data Manipulation & Chaining",
+        "Groupby Patterns & Transformations",
+        "Merge, Join & Multi-Table Data Handling",
+        "Handling Large Datasets",
+        "Data Cleaning at Scale (Edge Cases)",
+        "NumPy Foundations for Analytics",
+        "Advanced Numpy for Analytics",
+        "Data Visualization & Feature Engineering",
+        "Automation using Python (Scripts & Scheduling)",
+        "AI Workflows 1: Using AI for Analysis & Code Generation",
+        "AI Workflows 2: Building End-to-End AI-Assisted Data Solutions"
+      ]
+    },
+    {
+      name: "Statistics, Experimentation & AI for Data-Driven Decisions",
+      type: "Core",
+      classes: [
+        "Statistics 1: Probability Foundations for Analytics",
+        "Statistics 2: Distributions (Normal, Binomial, Real-world Context)",
+        "Statistics 3: Sampling Techniques & Bias",
+        "Statistics 4: Central Limit Theorem (Intuition + Applications)",
+        "Statistics 5: Hypothesis Testing Fundamentals",
+        "Statistics 6: p-values, Confidence Intervals & Errors",
+        "Statistics 7: A/B Testing (Design & Setup)",
+        "Statistics 8: A/B Testing (Analysis & Interpretation)",
+        "Statistics 9: Experimentation Pitfalls (Bias, Peeking, Simpson's Paradox)",
+        "Statistics 10: Metric Design for Experiments",
+        "Statistics 11: AI-Assisted Statistical Interpretation & Validation",
+        "Applied Experiment Lab: End-to-End A/B Test Case"
+      ]
+    },
+    {
+      name: "Advanced Product Analytics",
+      type: "Core",
+      classes: [
+        "1: Advanced Funnel Analysis (Multi-step, Multi-channel)",
+        "2: Retention Models & Cohort Deep Dive",
+        "3: Customer Lifetime Value (LTV) Modeling",
+        "4: Customer Acquisition Cost (CAC) & Payback",
+        "5: Growth Loops & Product-Led Growth",
+        "6: Segmentation Strategies (Behavioral & Value-based)",
+        "7: Churn Analysis & Retention Strategies",
+        "8: Predictive Analytics (Intro for Product)",
+        "9: Recommendation Systems (Conceptual)",
+        "10: Decision Frameworks for Product Teams",
+        "11: AI for Product Strategy & Insights",
+        "Applied Product Capstone: End-to-End Product Analytics Case"
+      ]
+    },
+    {
+      name: "Cloud & Data Analytics on AWS",
+      type: "Elective",
+      classes: [
+        "Cloud 1: Introduction to Cloud & Modern Data Stack",
+        "Cloud 2: AWS Core Services for Data Professionals",
+        "Cloud 3: Data Storage with S3 (Data Lakes Concept)",
+        "Cloud 4: Querying Data with Amazon Athena",
+        "Cloud 5: Data Warehousing with Amazon Redshift",
+        "Cloud 6: ETL Basics with AWS Glue",
+        "Cloud 7: Designing End-to-End Data Pipelines",
+        "Cloud 8: Connecting Tableau to Cloud Data Sources",
+        "Cloud 9: Cloud Performance & Cost Optimization",
+        "Cloud 10: Intro to Databricks & Lakehouse Concept",
+        "Cloud 11: Real-world Architecture for Data Analytics",
+        "Applied Cloud Lab: Building a Production Data Pipeline"
+      ]
+    }
+  ],
+
+  science: [
+    {
+      name: "AI For Everyone",
+      type: "Core",
+      classes: [
+        "Evaluating and Comparing AI Tools",
+        "Model Selection: Matching AI to Your Needs",
+        "AI Failure Modes and Risk Mitigation",
+        "Voice-Driven Analytical Workflows",
+        "No-Code Automation for Data Workflows",
+        "AI Integration with Org Data & Knowledge Bases",
+        "Building a Reusable Prompt Library",
+        "Task Decomposition for AI Execution",
+        "AI Collaboration: Delegation vs. Augmentation",
+        "Workflow Mapping: The Three-Tier Framework",
+        "No-Code Prototyping: From Reports to Tools",
+        "Applied No-Code: Building Data Tools",
+        "Structured Prototyping: Avoiding Pitfalls",
+        "Visual Design for AI-Built Prototypes",
+        "Prototype Handoff & Capstone Planning",
+        "Autonomous AI: Architecture & Boundaries",
+        "Orchestrating Multi-Step AI Pipelines",
+        "Applied Agent Dev: Data-Monitoring Workflow",
+        "From Analysis to Narrative",
+        "Turning Analysis into Business Narratives",
+        "Communicating AI-Assisted Work Responsibly"
+      ]
+    },
+    {
+      name: "Mathematical Foundations for AI",
+      type: "Core",
+      classes: [
+        "Linear Algebra 1 - The ML context",
+        "Linear Algebra 2 - Dot products and hyperplanes",
+        "Linear Algebra 3 - Halfspaces and distance",
+        "Linear Algebra 4 - Loss minimization in classification",
+        "Linear Algebra 5 - Problem solving",
+        "Optimization 1 - The need for calculus in ML",
+        "Optimization 2 - Towards gradient descent",
+        "Optimization 3 - Gradient descent in action",
+        "Optimization 4 - Constrained optimization",
+        "Optimization 5 - Principal component analysis"
+      ]
+    },
+    {
+      name: "Machine Learning with AI Workflows",
+      type: "Core",
+      classes: [
+        "ML: Intro to Machine Learning",
+        "ML: Linear Regression-1",
+        "ML: Linear Regression-2",
+        "ML: Linear Regression-3",
+        "ML: Linear Regression-4",
+        "ML: Polynomial Regression, Bias-Variance",
+        "ML: Regularisation, Cross Validation",
+        "ML: Logistic Regression-1",
+        "ML: Logistic Regression-2",
+        "ML: Classification Metrics (CM)",
+        "ML: CM contd. + Imbalanced Data"
+      ]
+    },
+    {
+      name: "Supervised Machine Learning with AI",
+      type: "Elective",
+      classes: [
+        "ML: k Nearest Neighbors-1",
+        "ML: k Nearest Neighbors-2",
+        "ML: Decision Trees-1",
+        "ML: Decision Trees-2",
+        "ML: Bagging and Random Forest",
+        "ML: Boosting-1",
+        "ML: Boosting-2",
+        "ML: Other Ensemble Techniques",
+        "ML: Naive Bayes 1",
+        "ML: Naive Bayes 2",
+        "ML: SVM-1",
+        "ML: SVM-2",
+        "ML: Supervised ML Wrap-up (Optional)"
+      ]
+    },
+    {
+      name: "Un-supervised Machine Learning with AI",
+      type: "Elective",
+      classes: [
+        "Dimensionality Reduction using PCA",
+        "Dimensionality Reduction using tSNE",
+        "Dimensionality Reduction using tSNE contd + UMAP",
+        "Clustering using KMeans",
+        "Clustering using KMeans++",
+        "Clustering using GMM",
+        "Clustering using Hierarchical Clustering",
+        "Clustering with DBSCAN",
+        "Anomaly Detection",
+        "ML: End to End Business Case - 1",
+        "ML: End to End Business Case - 2"
+      ]
+    },
+    {
+      name: "Time Series and Recommender Systems with AI Workflows",
+      type: "Elective",
+      classes: [
+        "ML: Intro to Time Series and Forecasting",
+        "ML: Time Series Analysis - 1",
+        "ML: Time Series Analysis - 2",
+        "ML: Time Series Analysis - 3",
+        "ML: Time Series Analysis - 4",
+        "ML: Time Series Analysis - 5",
+        "ML: Recommender Systems-1",
+        "ML: Recommender Systems-2",
+        "ML: Recommender Systems-3",
+        "ML: Recommender Systems-4",
+        "ML: Recommender Systems-5",
+        "ML: End-to-end Practical Session"
+      ]
+    },
+    {
+      name: "MLOps & AI Deployment",
+      type: "Elective",
+      classes: [
+        "Git & GitHub: Setup for MLOps",
+        "Building Cars24 ML tool using Streamlit",
+        "Develop Web APIs using Flask",
+        "Containerization - Docker & DockerHub",
+        "Deploying APIs on AWS using ECS",
+        "GitHub Actions - Setting up CI pipelines",
+        "GitHub Actions - Setting up CD pipelines",
+        "Experiment Tracking & Data Management using MLFlow",
+        "ML System Design - 1",
+        "ML System Design - 2",
+        "Building ML pipelines with AWS Sagemaker",
+        "Processing large scale data using Apache Spark"
+      ]
+    },
+    {
+      name: "Deep Learning & Neural Networks",
+      type: "Elective",
+      classes: [
+        "NN: Intro to Neural Networks",
+        "NN: Forward and Back Propagation",
+        "N-Layer Neural Network - 1",
+        "N-Layer Neural Network - 2",
+        "N-Layer BackPropagation",
+        "Tensorflow and Keras - 1",
+        "Tensorflow and Keras - 2",
+        "Optimizers for NNs",
+        "Hyper Parameter Tuning for NNs",
+        "Autoencoders",
+        "Practical aspects of designing MLPs and debugging",
+        "Model interpretability: LIME"
+      ]
+    },
+    {
+      name: "AI for Computer Vision",
+      type: "Elective",
+      classes: [
+        "Introduction to Computer Vision (CNN)",
+        "Revisiting CNN: Deal with Overfitting",
+        "CNN under the hood",
+        "Introduction to Transfer Learning",
+        "Image similarity: Understanding Embeddings",
+        "CNN for medical diagnosis",
+        "Object Localisation and Detection - 1",
+        "Object Localisation and Detection - 2",
+        "Object Segmentation",
+        "Siamese networks",
+        "Generative Models & GANs Introduction"
+      ]
+    },
+    {
+      name: "AI for Natural Language Processing",
+      type: "Elective",
+      classes: [
+        "NLP: Intro to NLP",
+        "NLP: Text Representation",
+        "NLP: Word Embedding - Word2Vec",
+        "NLP: Language Modeling",
+        "NLP: Topic Modeling",
+        "NLP: RNNs",
+        "NLP: LSTM",
+        "NLP: NER",
+        "NLP: Attention",
+        "NLP: Transformers",
+        "NLP: BERT"
+      ]
+    },
+    {
+      name: "AI Engineering and Agentic AI",
+      type: "Elective",
+      classes: [
+        "Introduction to AI Engineering",
+        "Refresher: Modern Text & Image AI Model Architectures",
+        "Getting started with Text Generation LLM APIs (OpenAI API)",
+        "Designing Eval Pipelines for AI Apps and Observability",
+        "Prompt Engineering: Introduction",
+        "Retrieval-Augmented Generation (RAG) Introduction",
+        "Embeddings Deep Dive",
+        "Multimodal & Tabular RAG",
+        "Prompt Engineering: Security",
+        "Agents: Foundations & Planning",
+        "Advanced Agent Concepts",
+        "Agent: Frameworks and Protocols",
+        "Fine Tuning Existing Models",
+        "Audio, Image, Video, Expressions: AI Modalities",
+        "Scaling AI Applications",
+        "Model Quantization Techniques",
+        "Advanced Fine Tuning Techniques",
+        "Dataset Engineering & Inference Optimization"
+      ]
+    }
+  ]
+};
+
+/* ============= RENDER ============= */
+function renderModules(trackKey, containerId) {
+  const container = document.getElementById(containerId);
+  curriculum[trackKey].forEach((mod, idx) => {
+    const card = document.createElement("div");
+    card.className = "module";
+    card.innerHTML = `
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-info">
+          <div class="module-number">${idx + 1}</div>
+          <div class="module-title">${mod.name}</div>
+        </div>
+        <div class="module-meta">
+          <span class="badge ${mod.type.toLowerCase()}">${mod.type}</span>
+          <span class="arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="module-body">
+        <ul class="class-list">
+          ${mod.classes.map(c => `<li>${c}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleModule(header) {
+  header.parentElement.classList.toggle("open");
+}
+
+function scrollToTrack(trackId, btn) {
+  document.querySelectorAll(".track-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(trackId).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* Initial render */
+renderModules("analytics", "analytics-modules");
+renderModules("science", "science-modules");
+</script>
+
+</body>
+</html>
